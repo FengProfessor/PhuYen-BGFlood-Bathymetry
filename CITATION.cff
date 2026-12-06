@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "Nếu bạn sử dụng mã nguồn, quy trình hiệu chỉnh DEM hoặc cấu trúc đồ án này trong nghiên cứu của mình, vui lòng trích dẫn theo thông tin bên dưới."
+title: "Nghiên cứu ứng dụng mô hình thủy động lực kết hợp hiệu chỉnh DEM trong thành lập bản đồ độ sâu ngập lụt (Hạ lưu sông Ba – Phú Yên)"
+type: software
+authors:
+  - family-names: "Võ"
+    given-names: "Tá Phong"
+    affiliation: "Trường Đại học Công nghệ – Đại học Quốc gia Hà Nội (VNU-UET)"
+contributors:
+  - family-names: "Hà"
+    given-names: "Minh Cường"
+    role: "Cán bộ hướng dẫn chính"
+    affiliation: "Viện Công nghệ Hàng không Vũ trụ, VNU-UET"
+  - family-names: "Hoàng"
+    given-names: "Tích Phúc"
+    role: "Cán bộ hướng dẫn phụ"
+repository-code: "https://github.com/FengProfessor/PhuYen-BGFlood-Bathymetry"
+license: "GPL-3.0"
+version: "1.0.0"
+date-released: "2026-12-06"
+keywords:
+  - BG_Flood
+  - hydrodynamic-modeling
+  - river-bathymetry
+  - dem-conditioning
+  - sentinel-1-sar
+  - hand
+  - qgis
+  - phu-yen
+  - docs-as-code

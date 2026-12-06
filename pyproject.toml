@@ -1,0 +1,23 @@
+[tool.pytest.ini_options]
+testpaths = [
+    "tests",
+]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120
+exclude = [
+    ".git",
+    "__pycache__",
+    ".venv*",
+    "results",
+    "output",
+    "src/bg_flood_runtime/r1_production/python",
+    "src/bg_flood_runtime/r2_boundary_fix/python",
+    "src/bg_flood_runtime/r3_gradient_fix/python",
+]
+
+[tool.ruff.lint]
+select = ["E9", "F"]
+ignore = []

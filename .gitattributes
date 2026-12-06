@@ -1,0 +1,16 @@
+# Normalize line endings across Windows/Linux
+* text=auto eol=lf
+
+# Preserve exact byte-for-byte hashes for frozen solver runtimes and reference checksums
+src/bg_flood_runtime/r1_production/python/** -text
+src/bg_flood_runtime/r2_boundary_fix/python/** -text
+src/bg_flood_runtime/r3_gradient_fix/python/** -text
+benchmarks/*/reference_reports/** -text
+
+# Binary files
+*.gpkg binary
+*.qgz binary
+*.docx binary
+*.png binary
+*.jpg binary
+*.jpeg binary

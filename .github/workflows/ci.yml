@@ -1,0 +1,46 @@
+name: CI Verification
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify-cpu:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Lint syntax & undefined names (ruff E9,F)
+        run: ruff check src benchmarks tests thesis/builder
+
+      - name: Run unit, GeoDatabase & hygiene test suite
+        run: python -X utf8 -m pytest -v
+
+      - name: Run R2 boundary runtime regression tests
+        run: python -X utf8 -m pytest -v src/bg_flood_runtime/r2_boundary_fix/tests/test_runtime_fixes.py
+
+      - name: Run R3 gradient boundary regression tests
+        run: python -X utf8 -m pytest -v src/bg_flood_runtime/r3_gradient_fix/tests/test_gradient_boundaries.py
+
+      - name: Run R1/R2 small benchmark suite tests
+        run: python -X utf8 -m pytest -v benchmarks/small_r1_r2/test_small_benchmarks.py
+
+      - name: Run R3 small benchmark suite tests
+        run: python -X utf8 -m pytest -v benchmarks/small_r3/test_small_benchmarks.py
+
+      - name: Run R3 gradient & wall-parity operator checks on CPU
+        run: python -X utf8 benchmarks/small_r3/operator_checks.py --runtime src/bg_flood_runtime/r3_gradient_fix --device cpu --out /tmp/operator_cpu.json
