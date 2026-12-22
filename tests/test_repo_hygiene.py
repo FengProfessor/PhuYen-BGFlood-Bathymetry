@@ -44,7 +44,7 @@ def test_no_oversized_files_or_forbidden_artifacts() -> None:
 
 
 def test_no_hardcoded_personal_paths_in_code_or_guides() -> None:
-    scan_roots = ["src", "benchmarks", "tests", "guides", "thesis/builder", "README.md"]
+    scan_roots = ["src", "benchmarks", "tests", "guides", "thesis/builder", "paper_vjes", "README.md"]
     files: list[Path] = []
     for item in scan_roots:
         p = REPO_ROOT / item

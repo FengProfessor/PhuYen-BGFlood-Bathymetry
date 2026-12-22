@@ -30,7 +30,7 @@ Không cần GPU NVIDIA và không cần tải dữ liệu raster lớn. Từ th
 pip install -r requirements.txt
 
 # 2. Kiểm tra lỗi cú pháp/biến (Ruff E9,F)
-python -X utf8 -m ruff check src benchmarks tests thesis/builder --select E9,F
+python -X utf8 -m ruff check src benchmarks tests thesis/builder paper_vjes/scripts --select E9,F
 
 # 3. Chạy bộ unit test: Method 1 đào lòng sông, GeoDatabase OGC, vệ sinh kho & hồi quy R2/R3
 python -X utf8 -m pytest -v
@@ -71,6 +71,7 @@ python -X utf8 benchmarks/small_r3/operator_checks.py --runtime src/bg_flood_run
 | **Toàn văn đồ án dạng `.md`** | [`thesis/markdown/README.md`](thesis/markdown/README.md) | Bản hoàn chỉnh ngày 06/12/2026 (`00_Mo_dau` → `05_Phu_luc` & `Tom_tat_DATN.md`), đọc trực tiếp trên GitHub có LaTeX, bảng số liệu & hình |
 | **Bộ quy chuẩn viết đồ án** | [`thesis/writing_standards/`](thesis/writing_standards/) | Quy ước thuật ngữ ($z/\eta/h/\Delta z/\delta z$), mẫu viết lại văn phong khách quan, chuẩn bản đồ 500 dpi, bảng đối chứng 24 nguồn mở, cẩm nang bảo vệ |
 | **Pipeline *Docs-as-Code*** | [`thesis/builder/README.md`](thesis/builder/README.md) | Mã nguồn Python (`build_do_an.py`, `build_tom_tat.py`, `verify_thesis.py`) tự động dựng Word/PDF và kiểm định schema OOXML |
+| **Bài báo tiếng Anh (VJES)** | [`paper_vjes/README.md`](paper_vjes/README.md) | Bản thảo hoàn chỉnh ngày 23/12/2026 chuẩn *Vietnam Journal of Earth Sciences* (`52 trang`, `11 hình 500 dpi`, `9 bảng`, `10 công thức OMML`, `25 tài liệu Harvard`) kèm script dựng tự động |
 
 ---
 
@@ -116,6 +117,10 @@ python -X utf8 benchmarks/small_r3/operator_checks.py --runtime src/bg_flood_run
 │   ├── markdown/                          # Toàn văn đồ án & tóm tắt bản 06/12/2026 dạng .md
 │   ├── writing_standards/                 # Bộ quy chuẩn thuật ngữ, văn phong, bản đồ 500 dpi, 24 nguồn mở
 │   └── builder/                           # Bộ mã Python Docs-as-Code tự động dựng & kiểm định Word/PDF
+├── paper_vjes/
+│   ├── manuscript/                        # Bản thảo VJES (.docx, .pdf xem trước) & Cover Letter (23/12/2026)
+│   ├── figures/                           # 11 hình chuẩn xuất bản 500 dpi (Figure 1..11.jpg)
+│   └── scripts/                           # Script Python dựng bản thảo, OMML XML & xuất bản đồ/biểu đồ
 ├── tests/                                 # Bộ kiểm thử đơn vị, GeoDatabase & vệ sinh kho mã
 └── docs/figures/                          # 8 hình minh họa tối ưu dung lượng cho GitHub
 ```

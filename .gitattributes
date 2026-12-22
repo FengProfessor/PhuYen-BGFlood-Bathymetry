@@ -11,6 +11,7 @@ benchmarks/*/reference_reports/** -text
 *.gpkg binary
 *.qgz binary
 *.docx binary
+*.pdf binary
 *.png binary
 *.jpg binary
 *.jpeg binary

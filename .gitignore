@@ -38,6 +38,10 @@ gis/rasters/
 thesis/builder/output/
 thesis/builder/figures/
 thesis/builder/_qa_*
+paper_vjes/output/
+paper_vjes/work_figs/
+paper_vjes/work_gis/
+paper_vjes/qgis_projects/
 
 # Explicitly allow lightweight vector GeoPackage, QGIS project & clean Word template
 !gis/PhuYen_Flood_BGFlood_2021.gpkg
